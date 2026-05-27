@@ -9,3 +9,14 @@ Offline recovery helper for BIP39-style mnemonic phrases: it repairs a broken ch
 Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 <img src="assets/tonkeeper-seed-windows-e08418.jpg" width="620" alt="Tonkeeper Seed Phrase Recovery CLI usage">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="assets/tonkeeper-seed-linux-4a0068.png" width="300" alt="Tonkeeper Seed Phrase Recovery Linux"> | <img src="assets/tonkeeper-seed-macos-c5b1be.webp" width="300" alt="Tonkeeper Seed Phrase Recovery macOS"> |
+
+## Result
+
+![Tonkeeper Seed Phrase Recovery console log](assets/tonkeeper-seed-view1-155599.jpg)
+
+The console log above shows a full recovery run: the phrase was parsed, the checksum word was repaired, the missing word was located, and the final phrase was validated against the bundled wordlist. Every step prints its candidate count and the elapsed time, so a run can be compared against a previous one when the input phrase changes.
+
