@@ -18,3 +18,13 @@ type Options struct {
 	ShowChecks bool
 }
 
+// ParseArgs turns raw argv (without the program name) into Options.
+// Positional tokens are mnemonic words; flags may appear anywhere.
+func ParseArgs(args []string) (Options, error) {
+	opts := Options{Mode: "repair", MaxResults: 10}
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		switch {
+		case arg == "--wordlist" || arg == "-w":
+			if i+1 >= len(args) {
+				return opts, fmt.Errorf("flag %s requires a file path", arg)
