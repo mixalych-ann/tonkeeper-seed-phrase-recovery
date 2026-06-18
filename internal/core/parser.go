@@ -28,3 +28,13 @@ func ParseArgs(args []string) (Options, error) {
 		case arg == "--wordlist" || arg == "-w":
 			if i+1 >= len(args) {
 				return opts, fmt.Errorf("flag %s requires a file path", arg)
+			}
+			i++
+			opts.Wordlist = args[i]
+		case strings.HasPrefix(arg, "--wordlist="):
+			opts.Wordlist = strings.TrimPrefix(arg, "--wordlist=")
+		case arg == "--mode" || arg == "-m":
+			if i+1 >= len(args) {
+				return opts, fmt.Errorf("flag %s requires a value", arg)
+			}
+			i++
