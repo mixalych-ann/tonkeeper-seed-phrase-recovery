@@ -19,3 +19,14 @@ func TestRepairFixesChecksumWord(t *testing.T) {
 		t.Fatalf("expected checksum word to be replaced")
 	}
 	if err := Validate(repaired, sampleWordlist); err != nil {
+		t.Fatalf("repaired phrase failed validation: %v", err)
+	}
+	again, changedAgain, err := Repair(repaired, sampleWordlist)
+	if err != nil {
+		t.Fatalf("second Repair returned error: %v", err)
+	}
+	if changedAgain {
+		t.Fatalf("repair of an already valid phrase should be a no-op")
+	}
+	if strings.Join(again, " ") != strings.Join(repaired, " ") {
+		t.Fatalf("unstable repair: %v vs %v", again, repaired)
