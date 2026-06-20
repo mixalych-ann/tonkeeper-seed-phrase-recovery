@@ -30,3 +30,13 @@ func TestRepairFixesChecksumWord(t *testing.T) {
 	}
 	if strings.Join(again, " ") != strings.Join(repaired, " ") {
 		t.Fatalf("unstable repair: %v vs %v", again, repaired)
+	}
+}
+
+func TestFindMissingRecoversOriginalWord(t *testing.T) {
+	words := []string{
+		"abandon", "ability", "able", "about", "above", "absent",
+		"absorb", "abstract", "absurd", "abuse", "access", "accident",
+	}
+	repaired, _, err := Repair(words, sampleWordlist)
+	if err != nil {
