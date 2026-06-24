@@ -38,3 +38,13 @@ func ParseArgs(args []string) (Options, error) {
 				return opts, fmt.Errorf("flag %s requires a value", arg)
 			}
 			i++
+			opts.Mode = strings.ToLower(args[i])
+		case strings.HasPrefix(arg, "--mode="):
+			opts.Mode = strings.ToLower(strings.TrimPrefix(arg, "--mode="))
+		case arg == "--missing":
+			if i+1 >= len(args) {
+				return opts, fmt.Errorf("flag %s requires a count", arg)
+			}
+			i++
+			n, err := parseCount(args[i])
+			if err != nil {
