@@ -48,3 +48,13 @@ func ParseArgs(args []string) (Options, error) {
 			i++
 			n, err := parseCount(args[i])
 			if err != nil {
+				return opts, err
+			}
+			opts.Missing = n
+		case strings.HasPrefix(arg, "--missing="):
+			n, err := parseCount(strings.TrimPrefix(arg, "--missing="))
+			if err != nil {
+				return opts, err
+			}
+			opts.Missing = n
+		case arg == "--max" || arg == "--max-results":
