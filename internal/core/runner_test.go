@@ -40,3 +40,14 @@ func TestFindMissingRecoversOriginalWord(t *testing.T) {
 	}
 	repaired, _, err := Repair(words, sampleWordlist)
 	if err != nil {
+		t.Fatalf("Repair returned error: %v", err)
+	}
+	original := repaired[3]
+	repaired[3] = ""
+	candidates, err := FindMissing(repaired, 3, sampleWordlist)
+	if err != nil {
+		t.Fatalf("FindMissing returned error: %v", err)
+	}
+	found := false
+	for _, c := range candidates {
+		if c == original {
