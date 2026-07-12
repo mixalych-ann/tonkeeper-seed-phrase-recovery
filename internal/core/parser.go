@@ -58,3 +58,13 @@ func ParseArgs(args []string) (Options, error) {
 			}
 			opts.Missing = n
 		case arg == "--max" || arg == "--max-results":
+			if i+1 >= len(args) {
+				return opts, fmt.Errorf("flag %s requires a number", arg)
+			}
+			i++
+			n, err := parseCount(args[i])
+			if err != nil {
+				return opts, err
+			}
+			opts.MaxResults = n
+		case arg == "--checksum":
