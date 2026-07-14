@@ -51,3 +51,14 @@ func TestFindMissingRecoversOriginalWord(t *testing.T) {
 	found := false
 	for _, c := range candidates {
 		if c == original {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("expected %q among candidates %v", original, candidates)
+	}
+}
+
+func TestParseArgsRejectsUnknownWordAndBadMode(t *testing.T) {
+	if _, err := ParseArgs([]string{"--mode", "bogus", "abandon"}); err == nil {
+		t.Fatalf("expected error for unknown mode")
