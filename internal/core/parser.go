@@ -68,3 +68,12 @@ func ParseArgs(args []string) (Options, error) {
 			}
 			opts.MaxResults = n
 		case arg == "--checksum":
+			opts.ShowChecks = true
+		case arg == "--help" || arg == "-h":
+			opts.Mode = "help"
+		case strings.HasPrefix(arg, "-"):
+			return opts, fmt.Errorf("unknown flag %q", arg)
+		default:
+			opts.Words = append(opts.Words, strings.ToLower(strings.TrimSpace(arg)))
+		}
+	}
