@@ -20,3 +20,13 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 The console log above shows a full recovery run: the phrase was parsed, the checksum word was repaired, the missing word was located, and the final phrase was validated against the bundled wordlist. Every step prints its candidate count and the elapsed time, so a run can be compared against a previous one when the input phrase changes.
 
+## Build from Source
+
+```
+.
+├── go.mod
+├── Makefile
+├── main.go
+└── internal/core
+    ├── parser.go
+    ├── runner.go
