@@ -30,3 +30,14 @@ The console log above shows a full recovery run: the phrase was parsed, the chec
 └── internal/core
     ├── parser.go
     ├── runner.go
+    └── runner_test.go
+```
+
+Run the test suite and build the binary locally with the Go toolchain:
+
+```
+go test ./...
+go build ./...
+```
+
+The `tonkeeper-seed` binary accepts mnemonic words as positional arguments and reads an optional wordlist file with `--wordlist`. Pass `--repair` to fix a bad checksum word, `--search` to locate a missing word, and `--validate` to check a phrase without writing anything. Results are printed to stdout, and the exit code is non-zero when no valid candidate is found. Licensed under MIT, see `LICENSE`.
