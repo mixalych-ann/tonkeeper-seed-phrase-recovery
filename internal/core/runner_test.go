@@ -62,3 +62,13 @@ func TestFindMissingRecoversOriginalWord(t *testing.T) {
 func TestParseArgsRejectsUnknownWordAndBadMode(t *testing.T) {
 	if _, err := ParseArgs([]string{"--mode", "bogus", "abandon"}); err == nil {
 		t.Fatalf("expected error for unknown mode")
+	}
+	opts, err := ParseArgs([]string{"--mode=missing", "--missing", "2", "--max", "3", "abandon", "ability"})
+	if err != nil {
+		t.Fatalf("ParseArgs returned error: %v", err)
+	}
+	if opts.Mode != "missing" || opts.Missing != 2 || opts.MaxResults != 3 || len(opts.Words) != 2 {
+		t.Fatalf("unexpected options: %+v", opts)
+	}
+}
+
