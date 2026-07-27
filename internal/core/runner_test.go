@@ -72,3 +72,14 @@ func TestParseArgsRejectsUnknownWordAndBadMode(t *testing.T) {
 	}
 }
 
+func TestRunValidateReportsInvalidPhrase(t *testing.T) {
+	var buf bytes.Buffer
+	args := []string{"--mode", "validate", "abandon", "ability", "able", "about", "above", "absent", "absorb", "abstract", "absurd", "abuse", "access", "accident"}
+	err := Run(args, &buf)
+	if err == nil {
+		t.Fatalf("expected checksum mismatch error")
+	}
+	if !strings.Contains(err.Error(), "checksum") {
+		t.Fatalf("expected checksum error, got %v", err)
+	}
+}
