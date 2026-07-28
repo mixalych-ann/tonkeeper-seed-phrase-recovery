@@ -77,3 +77,13 @@ func ParseArgs(args []string) (Options, error) {
 			opts.Words = append(opts.Words, strings.ToLower(strings.TrimSpace(arg)))
 		}
 	}
+	switch opts.Mode {
+	case "repair", "missing", "validate", "help":
+	default:
+		return opts, fmt.Errorf("unknown mode %q (want repair, missing, validate or help)", opts.Mode)
+	}
+	if opts.MaxResults <= 0 {
+		opts.MaxResults = 10
+	}
+	return opts, nil
+}
