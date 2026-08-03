@@ -87,3 +87,13 @@ func ParseArgs(args []string) (Options, error) {
 	}
 	return opts, nil
 }
+
+func parseCount(raw string) (int, error) {
+	n := 0
+	if raw == "" {
+		return 0, fmt.Errorf("empty numeric value")
+	}
+	for _, r := range raw {
+		if r < '0' || r > '9' {
+			return 0, fmt.Errorf("invalid number %q", raw)
+		}
