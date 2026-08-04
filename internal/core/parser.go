@@ -97,3 +97,13 @@ func parseCount(raw string) (int, error) {
 		if r < '0' || r > '9' {
 			return 0, fmt.Errorf("invalid number %q", raw)
 		}
+		n = n*10 + int(r-'0')
+		if n > 100000 {
+			return 0, fmt.Errorf("number %q is too large", raw)
+		}
+	}
+	return n, nil
+}
+
+// LoadWordlist reads a newline-separated BIP39-style wordlist from disk.
+// Blank lines and surrounding whitespace are ignored; duplicates are dropped.
