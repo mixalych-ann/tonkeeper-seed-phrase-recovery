@@ -107,3 +107,13 @@ func parseCount(raw string) (int, error) {
 
 // LoadWordlist reads a newline-separated BIP39-style wordlist from disk.
 // Blank lines and surrounding whitespace are ignored; duplicates are dropped.
+func LoadWordlist(path string) ([]string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open wordlist: %w", err)
+	}
+	defer f.Close()
+
+	var words []string
+	seen := make(map[string]struct{})
+	sc := bufio.NewScanner(f)
