@@ -28,3 +28,13 @@ func checksumBits(wordCount int) (int, bool) {
 func indicesToBytes(indices []int) []byte {
 	out := make([]byte, 0, len(indices)*11/8+1)
 	var acc uint64
+	var bits int
+	for _, idx := range indices {
+		acc = (acc << 11) | uint64(idx)
+		bits += 11
+		for bits >= 8 {
+			bits -= 8
+			out = append(out, byte(acc>>uint(bits)))
+		}
+	}
+	if bits > 0 {
