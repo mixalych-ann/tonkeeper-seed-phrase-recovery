@@ -127,3 +127,13 @@ func LoadWordlist(path string) ([]string, error) {
 			continue
 		}
 		seen[w] = struct{}{}
+		words = append(words, w)
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("read wordlist: %w", err)
+	}
+	if len(words) == 0 {
+		return nil, fmt.Errorf("wordlist %s contains no words", path)
+	}
+	return words, nil
+}
