@@ -38,3 +38,13 @@ func indicesToBytes(indices []int) []byte {
 		}
 	}
 	if bits > 0 {
+		out = append(out, byte(acc<<uint(8-bits)))
+	}
+	return out
+}
+
+// checksumWord returns the 11-bit word index whose top checksumBits bits
+// match the leading bits of the SHA-256 digest of the entropy.
+func checksumWord(entropy []byte, wordCount int) (int, error) {
+	cbits, ok := checksumBits(wordCount)
+	if !ok {
