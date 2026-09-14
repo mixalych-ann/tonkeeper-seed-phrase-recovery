@@ -48,3 +48,13 @@ func indicesToBytes(indices []int) []byte {
 func checksumWord(entropy []byte, wordCount int) (int, error) {
 	cbits, ok := checksumBits(wordCount)
 	if !ok {
+		return 0, fmt.Errorf("unsupported word count %d", wordCount)
+	}
+	digest := sha256.Sum256(entropy)
+	var idx int
+	for i := 0; i < cbits; i++ {
+		bit := (digest[i/8] >> uint(7-i%8)) & 1
+		idx = (idx << 1) | int(bit)
+	}
+	idx <<= uint(11 - cbits)
+	return idx, nil
