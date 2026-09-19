@@ -68,3 +68,13 @@ func entropyFromWords(words []string, index map[string]int) ([]byte, error) {
 	for _, w := range words[:entropyWords] {
 		idx, ok := index[w]
 		if !ok {
+			return nil, fmt.Errorf("word %q is not in the wordlist", w)
+		}
+		indices = append(indices, idx)
+	}
+	packed := indicesToBytes(indices)
+	entropyBits := entropyWords * 11
+	entropyBytes := entropyBits / 8
+	if entropyBytes > len(packed) {
+		return nil, fmt.Errorf("not enough entropy bits for %d words", len(words))
+	}
