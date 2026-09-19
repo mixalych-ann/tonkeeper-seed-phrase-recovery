@@ -58,3 +58,13 @@ func checksumWord(entropy []byte, wordCount int) (int, error) {
 	}
 	idx <<= uint(11 - cbits)
 	return idx, nil
+}
+
+// entropyFromWords rebuilds the entropy bytes of a mnemonic from its first
+// (wordCount-1) words, ignoring the trailing checksum word.
+func entropyFromWords(words []string, index map[string]int) ([]byte, error) {
+	entropyWords := len(words) - 1
+	indices := make([]int, 0, entropyWords)
+	for _, w := range words[:entropyWords] {
+		idx, ok := index[w]
+		if !ok {
