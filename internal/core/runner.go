@@ -78,3 +78,13 @@ func entropyFromWords(words []string, index map[string]int) ([]byte, error) {
 	if entropyBytes > len(packed) {
 		return nil, fmt.Errorf("not enough entropy bits for %d words", len(words))
 	}
+	return packed[:entropyBytes], nil
+}
+
+// Repair replaces the trailing checksum word with the correct one and
+// reports whether the phrase already carried a valid checksum.
+func Repair(words []string, wordlist []string) (repaired []string, changed bool, err error) {
+	if _, ok := checksumBits(len(words)); !ok {
+		return nil, false, fmt.Errorf("unsupported word count %d", len(words))
+	}
+	index := buildIndex(wordlist)
