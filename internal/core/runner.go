@@ -88,3 +88,13 @@ func Repair(words []string, wordlist []string) (repaired []string, changed bool,
 		return nil, false, fmt.Errorf("unsupported word count %d", len(words))
 	}
 	index := buildIndex(wordlist)
+	entropy, err := entropyFromWords(words, index)
+	if err != nil {
+		return nil, false, err
+	}
+	want, err := checksumWord(entropy, len(words))
+	if err != nil {
+		return nil, false, err
+	}
+	if want >= len(wordlist) {
+		return nil, false, fmt.Errorf("checksum index %d out of range for wordlist of %d words", want, len(wordlist))
