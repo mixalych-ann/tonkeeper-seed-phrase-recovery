@@ -98,3 +98,13 @@ func Repair(words []string, wordlist []string) (repaired []string, changed bool,
 	}
 	if want >= len(wordlist) {
 		return nil, false, fmt.Errorf("checksum index %d out of range for wordlist of %d words", want, len(wordlist))
+	}
+	out := make([]string, len(words))
+	copy(out, words)
+	if out[len(out)-1] != wordlist[want] {
+		out[len(out)-1] = wordlist[want]
+		changed = true
+	}
+	return out, changed, nil
+}
+
