@@ -108,3 +108,13 @@ func Repair(words []string, wordlist []string) (repaired []string, changed bool,
 	return out, changed, nil
 }
 
+// Validate reports whether a mnemonic is well formed: supported length,
+// every word present in the wordlist, and a matching checksum.
+func Validate(words []string, wordlist []string) error {
+	if _, ok := checksumBits(len(words)); !ok {
+		return fmt.Errorf("unsupported word count %d", len(words))
+	}
+	index := buildIndex(wordlist)
+	for _, w := range words {
+		if _, ok := index[w]; !ok {
+			return fmt.Errorf("word %q is not in the wordlist", w)
