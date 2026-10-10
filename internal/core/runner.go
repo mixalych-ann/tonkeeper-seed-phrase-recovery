@@ -118,3 +118,13 @@ func Validate(words []string, wordlist []string) error {
 	for _, w := range words {
 		if _, ok := index[w]; !ok {
 			return fmt.Errorf("word %q is not in the wordlist", w)
+		}
+	}
+	_, changed, err := Repair(words, wordlist)
+	if err != nil {
+		return err
+	}
+	if changed {
+		return fmt.Errorf("checksum mismatch on word %d", len(words))
+	}
+	return nil
