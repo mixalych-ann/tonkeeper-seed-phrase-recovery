@@ -128,3 +128,13 @@ func Validate(words []string, wordlist []string) error {
 		return fmt.Errorf("checksum mismatch on word %d", len(words))
 	}
 	return nil
+}
+
+// FindMissing searches the wordlist for the single word that restores a
+// valid checksum at position pos (0-based). It returns every candidate.
+func FindMissing(words []string, pos int, wordlist []string) ([]string, error) {
+	if _, ok := checksumBits(len(words)); !ok {
+		return nil, fmt.Errorf("unsupported word count %d", len(words))
+	}
+	if pos < 0 || pos >= len(words) {
+		return nil, fmt.Errorf("position %d out of range for %d words", pos, len(words))
