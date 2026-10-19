@@ -138,3 +138,13 @@ func FindMissing(words []string, pos int, wordlist []string) ([]string, error) {
 	}
 	if pos < 0 || pos >= len(words) {
 		return nil, fmt.Errorf("position %d out of range for %d words", pos, len(words))
+	}
+	index := buildIndex(wordlist)
+	for i, w := range words {
+		if i == pos {
+			continue
+		}
+		if _, ok := index[w]; !ok {
+			return nil, fmt.Errorf("word %q is not in the wordlist", w)
+		}
+	}
