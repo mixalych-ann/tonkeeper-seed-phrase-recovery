@@ -148,3 +148,13 @@ func FindMissing(words []string, pos int, wordlist []string) ([]string, error) {
 			return nil, fmt.Errorf("word %q is not in the wordlist", w)
 		}
 	}
+	var found []string
+	for _, candidate := range wordlist {
+		trial := make([]string, len(words))
+		copy(trial, words)
+		trial[pos] = candidate
+		if err := Validate(trial, wordlist); err == nil {
+			found = append(found, candidate)
+		}
+	}
+	return found, nil
