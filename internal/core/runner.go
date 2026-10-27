@@ -158,3 +158,13 @@ func FindMissing(words []string, pos int, wordlist []string) ([]string, error) {
 		}
 	}
 	return found, nil
+}
+
+func buildIndex(wordlist []string) map[string]int {
+	index := make(map[string]int, len(wordlist))
+	for i, w := range wordlist {
+		index[w] = i
+	}
+	return index
+}
+
