@@ -168,3 +168,13 @@ func buildIndex(wordlist []string) map[string]int {
 	return index
 }
 
+const usageText = `tonkeeper-seed - offline BIP39 mnemonic recovery helper
+
+Usage:
+  tonkeeper-seed [--wordlist FILE] [--mode repair|missing|validate] [--missing N] [--max N] WORD...
+
+Modes:
+  repair    replace the trailing checksum word so the phrase validates
+  missing   search the wordlist for the missing word at position N (0-based)
+  validate  report whether the phrase is well formed
+
