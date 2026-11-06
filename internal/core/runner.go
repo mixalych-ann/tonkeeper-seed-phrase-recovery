@@ -178,3 +178,13 @@ Modes:
   missing   search the wordlist for the missing word at position N (0-based)
   validate  report whether the phrase is well formed
 
+Flags:
+  -w, --wordlist FILE   newline-separated wordlist (default: built-in sample)
+  -m, --mode MODE       operation to run (default: repair)
+      --missing N       zero-based index of the missing word
+      --max N           cap the number of reported candidates (default: 10)
+      --checksum        print the expected checksum word
+`
+
+// Run dispatches one parsed request and writes a human-readable report.
+func Run(args []string, out io.Writer) error {
