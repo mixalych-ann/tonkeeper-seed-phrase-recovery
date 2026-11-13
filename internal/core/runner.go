@@ -188,3 +188,13 @@ Flags:
 
 // Run dispatches one parsed request and writes a human-readable report.
 func Run(args []string, out io.Writer) error {
+	opts, err := ParseArgs(args)
+	if err != nil {
+		return err
+	}
+	if opts.Mode == "help" {
+		fmt.Fprint(out, usageText)
+		return nil
+	}
+	if len(opts.Words) == 0 {
+		return fmt.Errorf("no mnemonic words supplied; run with --help for usage")
