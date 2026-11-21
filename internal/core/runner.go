@@ -198,3 +198,13 @@ func Run(args []string, out io.Writer) error {
 	}
 	if len(opts.Words) == 0 {
 		return fmt.Errorf("no mnemonic words supplied; run with --help for usage")
+	}
+	wordlist := sampleWordlist
+	if opts.Wordlist != "" {
+		wordlist, err = LoadWordlist(opts.Wordlist)
+		if err != nil {
+			return err
+		}
+	}
+	switch opts.Mode {
+	case "repair":
