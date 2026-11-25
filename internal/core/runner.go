@@ -208,3 +208,13 @@ func Run(args []string, out io.Writer) error {
 	}
 	switch opts.Mode {
 	case "repair":
+		repaired, changed, err := Repair(opts.Words, wordlist)
+		if err != nil {
+			return err
+		}
+		if changed {
+			fmt.Fprintln(out, "repaired:", strings.Join(repaired, " "))
+		} else {
+			fmt.Fprintln(out, "valid:", strings.Join(repaired, " "))
+		}
+		if opts.ShowChecks {
