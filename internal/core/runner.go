@@ -218,3 +218,13 @@ func Run(args []string, out io.Writer) error {
 			fmt.Fprintln(out, "valid:", strings.Join(repaired, " "))
 		}
 		if opts.ShowChecks {
+			fmt.Fprintln(out, "checksum word:", repaired[len(repaired)-1])
+		}
+		return nil
+	case "validate":
+		if err := Validate(opts.Words, wordlist); err != nil {
+			return err
+		}
+		fmt.Fprintln(out, "valid mnemonic with", len(opts.Words), "words")
+		return nil
+	case "missing":
