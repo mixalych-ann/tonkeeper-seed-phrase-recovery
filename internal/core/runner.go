@@ -228,3 +228,13 @@ func Run(args []string, out io.Writer) error {
 		fmt.Fprintln(out, "valid mnemonic with", len(opts.Words), "words")
 		return nil
 	case "missing":
+		if opts.Missing < 0 || opts.Missing >= len(opts.Words) {
+			return fmt.Errorf("--missing %d is outside the phrase (0..%d)", opts.Missing, len(opts.Words)-1)
+		}
+		candidates, err := FindMissing(opts.Words, opts.Missing, wordlist)
+		if err != nil {
+			return err
+		}
+		if len(candidates) == 0 {
+			fmt.Fprintln(out, "no candidate restores a valid checksum")
+			return nil
