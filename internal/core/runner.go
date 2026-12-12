@@ -238,3 +238,13 @@ func Run(args []string, out io.Writer) error {
 		if len(candidates) == 0 {
 			fmt.Fprintln(out, "no candidate restores a valid checksum")
 			return nil
+		}
+		if len(candidates) > opts.MaxResults {
+			candidates = candidates[:opts.MaxResults]
+		}
+		fmt.Fprintln(out, "candidates for position", opts.Missing, ":", strings.Join(candidates, " "))
+		return nil
+	}
+	return fmt.Errorf("unknown mode %q", opts.Mode)
+}
+
