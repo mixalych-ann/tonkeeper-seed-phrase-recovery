@@ -248,3 +248,13 @@ func Run(args []string, out io.Writer) error {
 	return fmt.Errorf("unknown mode %q", opts.Mode)
 }
 
+// sampleWordlist is a compact 32-word BIP39 prefix used when the caller does
+// not supply an external wordlist file. It is intentionally small so the
+// binary stays self-contained and offline.
+var sampleWordlist = []string{
+	"abandon", "ability", "able", "about", "above", "absent", "absorb",
+	"abstract", "absurd", "abuse", "access", "accident", "account",
+	"accuse", "achieve", "acid", "acoustic", "acquire", "across", "act",
+	"action", "actor", "actress", "actual", "adapt", "add", "addict",
+	"address", "adjust", "admit", "adult", "advance",
+}
